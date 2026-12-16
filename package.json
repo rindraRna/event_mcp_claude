@@ -1,0 +1,13 @@
+{
+  "name": "event_mcp_claude",
+  "version": "1.0.0",
+  "description": "Try event MCP for Claude",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "Rindra Rna",
+  "license": "ISC",
+  "type": "module"
+}

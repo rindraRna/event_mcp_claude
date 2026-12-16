@@ -1,0 +1,9 @@
+I. Prérequis
+Outil                                                               |   Rôle
+------------------------------------------------------------------------------------------------------------------
+Node.js 22 ou plus récent	                                        | Fait tourner le projet et le serveur
+Claude Code v2.1.349 ou plus récent, connecté à votre compte Pro	| Reçoit les alertes et corrige le bug
+
+
+II. Plan :
+1. Création de package.json avec npm init -y + modification code
