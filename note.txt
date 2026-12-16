@@ -7,3 +7,20 @@ Claude Code v2.1.349 ou plus récent, connecté à votre compte Pro	| Reçoit le
 
 II. Plan :
 1. Création de package.json avec npm init -y + modification code
+2. Ecrire les fonctions + ses tests
+3. Compiler le SDK MCP depuis GitHub => Le SDK officiel sait gérer les événements depuis le 15 décembre, mais la version publiée sur npm (2.5.0, du 8 décembre) ne les contient pas encore. On récupère donc le code source sur GitHub, on le compile, et on en fait des paquets à installer dans votre projet.
+    3.1 git clone https://github.com/modelcontextprotocol/typescript-sdk.git
+    3.2 cd typescript-sdk -> git checkout abf757e ( commit qui ajoute les evenements )
+    3.3 Activer pnpm => SDK utilise pnpm, un gestionnaire de paquets proche de npm, plus adapté aux projets en plusieurs paquets. Node 24 l'inclut via corepack, il suffit de l'activer
+        corepack enable
+        pnpm -v
+    3.4 Installer les dépendances du SDK
+        pnpm install --frozen-lockfile
+    3.5 Compiler
+        pnpm --filter "@modelcontextprotocol/server..." --filter "@modelcontextprotocol/client..." build
+    3.6 Empaqueter vers votre projet
+        On transforme chaque paquet compilé en fichier .tgz (une archive prête à installer) et on les range dans un dossier vendor/ de votre projet
+            Créer le dossier vendor dans le projet
+            (cd packages/core && pnpm pack --pack-destination ~/projet/event_MCP_claude/vendor)
+            (cd packages/server && pnpm pack --pack-destination ~/projet/event_MCP_claude/vendor)
+            (cd packages/client && pnpm pack --pack-destination ~/projet/event_MCP_claude/vendor)
