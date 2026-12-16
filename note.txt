@@ -24,3 +24,18 @@ II. Plan :
             (cd packages/core && pnpm pack --pack-destination ~/projet/event_MCP_claude/vendor)
             (cd packages/server && pnpm pack --pack-destination ~/projet/event_MCP_claude/vendor)
             (cd packages/client && pnpm pack --pack-destination ~/projet/event_MCP_claude/vendor)
+4. Installation des dépendances
+    Utilisation du package serveur local qui a les evenements
+        "overrides": {
+            "@modelcontextprotocol/core": "file:vendor/modelcontextprotocol-core-2.5.0.tgz"
+        }
+    Installer ce qui sert au serveur
+        npm install ./vendor/modelcontextprotocol-server-2.5.0.tgz zod tsx
+        * le SDK server : pour écrire le guetteur ;
+        * zod : pour décrire le contenu des alertes ;
+        * tsx : pour lancer le TypeScript directement
+    Installer les outils de développement
+        npm install -D ./vendor/modelcontextprotocol-client-2.5.0.tgz typescript @types/node
+        * Le -D (dev) signale qu'ils ne servent qu'à développer, pas à faire tourner le serveur :
+        * le SDK client : pour vérifier le serveur sans Claude Code ;
+        * typescript et @types/node : pour vérifier qu'il n'y a pas d'erreur dans le code.
