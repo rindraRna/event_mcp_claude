@@ -39,3 +39,8 @@ II. Plan :
         * Le -D (dev) signale qu'ils ne servent qu'à développer, pas à faire tourner le serveur :
         * le SDK client : pour vérifier le serveur sans Claude Code ;
         * typescript et @types/node : pour vérifier qu'il n'y a pas d'erreur dans le code.
+5. Ecriture de serveur MCP
+    Création de server.ts
+    Créer tsconfig.json, pour vérifier le code TypeScript
+    Ajout script server dans package.json
+    Démarrer le serveur => npm run server

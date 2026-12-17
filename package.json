@@ -4,12 +4,16 @@
   "description": "Try event MCP for Claude",
   "main": "index.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test \"*.test.js\"",
+    "server": "tsx server.ts"
   },
   "keywords": [],
   "author": "Rindra Rna",
   "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "overrides": {
     "@modelcontextprotocol/core": "file:vendor/modelcontextprotocol-core-2.5.0.tgz"
   },
