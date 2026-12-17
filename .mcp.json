@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "test-watcher": {
+            "command": "node",
+            "args": ["--import", "tsx", "server.ts"]
+        }
+    }
+}

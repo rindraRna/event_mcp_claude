@@ -44,3 +44,11 @@ II. Plan :
     Créer tsconfig.json, pour vérifier le code TypeScript
     Ajout script server dans package.json
     Démarrer le serveur => npm run server
+6. Brancher le serveur sur Claude Code
+    Déclarer le serveur dans .mcp.json
+    Lancer Claude Code avec la bêta activée => Dans racine, CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude
+    On peut voir /mcp si c'est bien connecté
+    S'abonner à l'evenement => 
+        6.1 Quels événements MCP peux-tu suivre ?
+        6.2 Abonne-toi à tests.failed. Quand il arrive, trouve la cause et propose une correction, sans modifier les tests.
+7. Déclencher le bug + voir ce que claude fait
